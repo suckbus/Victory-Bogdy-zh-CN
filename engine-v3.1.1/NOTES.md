@@ -38,7 +38,7 @@
 
 ## 从源码构建
 
-补丁基于原项目 `engine-v3.1.1` 分支源码树。按以下步骤操作（不提供原项目克隆地址，请通过原项目官方渠道获取源码）：
+补丁基于原项目 `engine-v3.1.1` 分支源码树。按以下步骤操作（请通过原项目官方渠道获取源码）：
 
 ```powershell
 git apply --whitespace=nowarn <本仓库路径>\engine-v3.1.1\engine-zh-v3.1.1.patch
