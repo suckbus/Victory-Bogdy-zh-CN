@@ -1,5 +1,11 @@
 # 更新日志
 
+## 附件命名与文档调整（2026-12-27）
+
+- Release 启动器附件统一为与目标一致的文件名 `VIctory-Bogdy-Launcher.exe`（v2.7.0-zh.1 由 `VIctory-Bogdy-Launcher-2.7.0-zh.exe` 改名，v2.5.0-zh.1 由 `VIctory-Bogdy-Launcher-2.5.0-zh.exe` 改名；文件内容与 SHA-256 不变，下载后直接覆盖即可）；引擎附件 `victory-amd-3.1.1-zh.zip` 名称不变。
+- README 顶部新增作者 B 站行：`> 作者 B 站： https://space.bilibili.com/192426856`。
+- README「许可与致谢」与 `THIRD_PARTY_NOTICES.md` 增加对 VIctory Bogdy 项目及贡献者、F2 Bogdy Menu 译者 xuanwoa 及上游贡献者的致谢。
+
 ## v2.7.0-zh.1 — 2026-12-26
 
 适配上游 **Launcher 2.7.0 + NVIDIA v1.0** 的启动器汉化更新；AMD 引擎仍是 3.1.1 Deluxe，原有引擎汉化补丁与附件不变。

@@ -26,7 +26,7 @@
 ## 安装 / 回滚
 
 1. 备份原启动器目录下的 `VIctory-Bogdy-Launcher.exe` → `VIctory-Bogdy-Launcher.exe.orig`。
-2. 用 Release 附件 `VIctory-Bogdy-Launcher-2.5.0-zh.exe` 覆盖 `VIctory-Bogdy-Launcher.exe`。
+2. 用 Release 附件 `VIctory-Bogdy-Launcher.exe`（文件名与目标一致，无需重命名）覆盖原 `VIctory-Bogdy-Launcher.exe`。
 3. 启动后在右上角语言栏选「中文」；中文 Windows 首次打开且无保存记录时会自动使用简体中文。
 4. **自更新提醒**：启动器默认每次打开及每 4 小时检查新版，发现新版时官方 exe 会覆盖本地汉化版。长期使用请在「设置」里关闭「自动更新启动器」（`auto_update_off`），或改版本号 / 自建更新源。
 5. 回滚：把 `.orig` 改回原名即可；配置与已安装版本不受影响。
@@ -55,6 +55,6 @@ pwsh scripts\BUILD_LAUNCHER.ps1 -Work C:\vbuild -Out <输出目录>
 
 | 文件 | 大小 | SHA-256 |
 |---|---|---|
-| `VIctory-Bogdy-Launcher-2.5.0-zh.exe` | 17,633,280 B | `9ca2739946500302ba5e8074cb66e948aa7f55caab46a56914e5a62ba223562d` |
+| `VIctory-Bogdy-Launcher.exe`（Release 附件，同名替换） | 17,633,280 B | `9ca2739946500302ba5e8074cb66e948aa7f55caab46a56914e5a62ba223562d` |
 
 （上游官方 2.5.0 exe 的哈希不在本仓库提供。）

@@ -9,3 +9,7 @@
 - **字体**：汉化版界面使用 Windows 系统自带的 **Segoe UI** 与 **微软雅黑（Microsoft YaHei）** 等字体渲染中文，本仓库与预编译程序均不随附任何字体文件。
 - **第三方 Rust 依赖**：上游源码树中的 `Cargo.lock` 所列第三方 crate 遵循各自许可；本仓库的补丁不新增任何第三方依赖。
 - 其余未单独列出的组件与声明以上游源码树及其 `LICENSE` / `NOTICE` 为准。
+
+## 致谢 / Acknowledgements
+
+感谢 VIctory Bogdy 项目及其贡献者提供的启动器与引擎源码；感谢 F2 Bogdy Menu 简体中文翻译者 xuanwoa 及上游贡献者。
