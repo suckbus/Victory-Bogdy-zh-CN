@@ -12,20 +12,21 @@
 
 | 组件 | 对应版本 | 补丁 | 说明 | 预编译文件（Release 附件） |
 |---|---|---|---|---|
-| 启动器 `VIctory-Bogdy-Launcher.exe` | v2.5.0 | [`launcher-v2.5.0/launcher-zh-v2.5.0.patch`](launcher-v2.5.0/launcher-zh-v2.5.0.patch) · 6 文件，+1048/−24 | [launcher-v2.5.0/NOTES.md](launcher-v2.5.0/NOTES.md) | `VIctory-Bogdy-Launcher-2.5.0-zh.exe` · 17,633,280 B · `9ca27399…23562d` |
+| 启动器 `VIctory-Bogdy-Launcher.exe`（当前） | v2.7.0（AMD + NVIDIA 统一启动器） | [`launcher-v2.7.0/launcher-zh-v2.7.0.patch`](launcher-v2.7.0/launcher-zh-v2.7.0.patch) · 8 文件，+1208/−27 | [launcher-v2.7.0/NOTES.md](launcher-v2.7.0/NOTES.md) | `VIctory-Bogdy-Launcher-2.7.0-zh.exe` · 18,878,976 B · `5905194d…0a809` |
+| 启动器（历史版本） | v2.5.0 | [`launcher-v2.5.0/launcher-zh-v2.5.0.patch`](launcher-v2.5.0/launcher-zh-v2.5.0.patch) · 6 文件，+1048/−24 | [launcher-v2.5.0/NOTES.md](launcher-v2.5.0/NOTES.md) | 见 `v2.5.0-zh.1` Release |
 | 引擎内置菜单 `victory-amd.exe` | engine-v3.1.1 | [`engine-v3.1.1/engine-zh-v3.1.1.patch`](engine-v3.1.1/engine-zh-v3.1.1.patch) · 10 文件，+1097/−192 | [engine-v3.1.1/NOTES.md](engine-v3.1.1/NOTES.md) | `victory-amd-3.1.1-zh.zip` · 26,733,402 B · 内含 `victory-amd.exe` 33,478,656 B · `9eb565c4…a22b7d` |
 
-两部分的完整哈希、构建命令与验证记录见各自 `NOTES.md`。发布标签为合并版本 `v2.5.0-zh.1`。
+启动器 2.7.0 合并了上游的 AMD | NVIDIA 双版本界面；AMD 引擎仍是 3.1.1 Deluxe，引擎汉化补丁与 2.5.0 时期相同。两部分的完整哈希、构建命令与验证记录见各自 `NOTES.md`。当前发布标签为合并版本 `v2.7.0-zh.1`。
 
 ## 预览
 
-启动器（汉化版实际运行截图，右上语言栏选「中文」）：
+启动器 2.7.0（汉化版实际运行截图，语言栏选「中文」，顶部可切换 AMD | NVIDIA）：
 
-| 版本页 | 性能页 |
-|---|---|
-| ![版本页](launcher-v2.5.0/preview/版本页.png) | ![性能页](launcher-v2.5.0/preview/性能页.png) |
+| AMD 版本页 | AMD 性能页 | NVIDIA 版本页 |
+|---|---|---|
+| ![版本页](launcher-v2.7.0/preview/版本页.png) | ![性能页](launcher-v2.7.0/preview/性能页.png) | ![NVIDIA 版本页](launcher-v2.7.0/preview/NVIDIA版本页.png) |
 
-引擎 F10 设置菜单（1080p 实际渲染快照）：
+引擎 F10 设置菜单（1080p 实际渲染快照，AMD 3.1.1）：
 
 | F10 显示页 | F10 画面页 |
 |---|---|
@@ -36,10 +37,11 @@
 ### 启动器
 
 1. 备份原目录下的 `VIctory-Bogdy-Launcher.exe` → `VIctory-Bogdy-Launcher.exe.orig`。
-2. 用 Release 附件 `VIctory-Bogdy-Launcher-2.5.0-zh.exe` 覆盖 `VIctory-Bogdy-Launcher.exe`。
-3. 启动后右上角语言栏选「中文」；中文 Windows 首次打开且无保存记录时会自动使用简体中文。
-4. **自更新提醒**：启动器默认每次打开及每 4 小时检查新版，一旦下载到新版会用官方 exe 覆盖本地汉化版。长期使用请在「设置」里关闭「自动更新启动器」（`auto_update_off`），或自行改版本号 / 自建更新源。
-5. 回滚：把 `.orig` 改回原名即可。
+2. 用 Release 附件 `VIctory-Bogdy-Launcher-2.7.0-zh.exe` 覆盖 `VIctory-Bogdy-Launcher.exe`。
+3. 启动后在语言栏选「中文」；中文 Windows 首次打开且无保存记录时会自动使用简体中文。
+4. 顶部 **AMD | NVIDIA** 可切换版本；NVIDIA 版本页及切换界面已汉化，安装 NVIDIA 版后设置项由上游 NVIDIA 引擎（自带 `zh-CN`）提供中文标签。
+5. **自更新提醒**：启动器默认每次打开及每 4 小时检查新版，一旦下载到新版会用官方 exe 覆盖本地汉化版。长期使用请在「设置」里关闭「自动更新启动器」（`auto_update_off`），或自行改版本号 / 自建更新源。
+6. 回滚：把 `.orig` 改回原名即可。
 
 汉化版为自编译的未签名 release 构建（官方 `BUILD_LAUNCHER.ps1` 流程），SmartScreen 可能提示；命令行参数、`config.json`、已安装版本与官方一致。
 
@@ -52,20 +54,20 @@
 
 ## 汉化了什么 / 没汉化什么
 
-- **启动器已汉化**：界面 936 条词条（导航、主页、设置、版本、存档、存储、Mod、我的电脑、性能、新闻等）、79 条错误提示、语言切换栏「中文」按钮、F10 设置页语言选项名、设置 schema 的 `zh-CN` 字段；中文全角冒号；中文 Windows 自动选中文。
-- **启动器未汉化**：窗口标题与部分品牌字样、底层系统 / 驱动 / 网络返回的英文报错、日志文件；配置键名与取值保持英文。另有 4 条提示文案按「不暴露原项目地址」原则，把原项目域名改写为「项目网站」。
+- **启动器已汉化**：AMD 界面 936 条词条（导航、主页、设置、版本、存档、存储、Mod、我的电脑、性能、新闻等）、79 条错误提示、语言切换栏「中文」按钮、F10 设置页语言选项名、设置 schema 的 `zh-CN` 字段；2.7.0 新增的 AMD | NVIDIA 切换与 NVIDIA 页面 147 条词条（开始游戏、设置、我的电脑、版本、存档、存储、Mod、手机、性能、新闻、错误弹窗等），AMD 与 NVIDIA 语言栏均新增「中文」；中文全角冒号；语言检测跟随 Windows（含 `zh*` → `zh-CN`），中文 Windows 自动选中文。
+- **启动器未汉化 / 已知限制**：窗口标题与部分品牌字样、底层系统 / 驱动 / 网络及 NVIDIA 引擎返回的英文报错、日志文件；配置键名与取值保持英文。NVIDIA 更新说明上游仅提供西语 / 英语，中文下显示英文。另有 4 条提示文案按「不暴露原项目地址」原则，把原项目域名改写为「项目网站」。启动器会把 `zh-CN` 传给 NVIDIA 引擎 CLI（`BOGDY_HOST_LANG=zh-CN`）以取得中文设置标签，但本机未安装 NVIDIA 版本，该项待实机核验。
 - **引擎已汉化**：`locales/zh-CN.json` 761 条 —— F10 设置菜单（分类、设置项及说明、取值、徽标、按键提示）、F9 面板、加载 / 进度卡片、热键提示条、控制说明与状态文案；语言设置新增「简体中文」，F10 语言行显示为 English / Español / Français / 简体中文；随包 schema 重新生成。
 - **引擎排版修复**：`wrap()` 支持 CJK 逐字断行与标点避头尾；位图网格面板中文 / 全角按两列宽度推进并拉宽字形；提示条列宽按显示宽度计算。
-- **引擎未汉化 / 已知限制**：极少数原本只有「西语 / 英语」两分支的动态拼接状态提示（如多帧生成提醒、按键显示名）在中文下回退英文；日志与命令行输出、配置键名保持英文；F2 Bogdy Menu 的中文由上游自带，不在本仓库范围。
+- **引擎未汉化 / 已知限制**：极少数原本只有「西语 / 英语」两分支的动态拼接状态提示（如多帧生成提醒、按键显示名）在中文下回退英文；日志与命令行输出、配置键名保持英文。NVIDIA 引擎（Coroq 1.5.1 修改版）自带 9 种语言含 `zh-CN`，不在本仓库改动范围；F2 Bogdy Menu 的中文由上游自带，也不在本仓库范围。
 - 未做实机进游戏验证；以单元测试、官方构建脚本与界面截图 / 多语言渲染快照为准。各目录 `NOTES.md` 有完整验证记录（含 2 个与本机环境相关、与汉化无关的上游测试跳过说明）。
 
 ## 从源码构建
 
-构建方式完全跟随原项目官方脚本。请先通过原项目官方渠道获取对应版本源码树（启动器 2.5.0 主分支 / 引擎 `engine-v3.1.1` 分支），再套用本仓库补丁：
+构建方式完全跟随原项目官方脚本。请先通过原项目官方渠道获取对应版本源码树（启动器标签 `launcher-v2.7.0` / 引擎 `engine-v3.1.1` 分支），再套用本仓库补丁：
 
 ```powershell
 # 在获取到的上游源码根目录执行（补丁路径按本仓库实际位置填写）
-git apply --whitespace=nowarn <本仓库路径>\launcher-v2.5.0\launcher-zh-v2.5.0.patch
+git apply --whitespace=nowarn <本仓库路径>\launcher-v2.7.0\launcher-zh-v2.7.0.patch
 git add -A; git commit -m "zh-CN"
 pwsh scripts\BUILD_LAUNCHER.ps1 -Work C:\vbuild -Out <输出目录>
 ```
@@ -85,10 +87,11 @@ pwsh scripts\BUILD_AMD.ps1
 
 ```
 Victory-Bogdy-zh-CN/
-├─ launcher-v2.5.0/
-│  ├─ launcher-zh-v2.5.0.patch    启动器汉化补丁（6 个文件）
+├─ launcher-v2.7.0/
+│  ├─ launcher-zh-v2.7.0.patch    启动器汉化补丁（8 个文件，含 NVIDIA 页面 147 条）
 │  ├─ NOTES.md                    汉化范围、哈希、安装 / 回滚、验证记录
-│  └─ preview/                    启动器中文界面截图（版本页、性能页）
+│  └─ preview/                    启动器中文界面截图（AMD 版本页、AMD 性能页、NVIDIA 版本页）
+├─ launcher-v2.5.0/               启动器 2.5.0 历史版本（补丁、说明、2 张预览）
 ├─ engine-v3.1.1/
 │  ├─ engine-zh-v3.1.1.patch      引擎汉化补丁（10 个文件，含新语言包与 CJK 排版修复）
 │  ├─ locales/zh-CN.json          简体中文语言包源文件（761 条）
@@ -102,8 +105,8 @@ Victory-Bogdy-zh-CN/
 
 ## 发布 Release 时的清单
 
-- 标签：`v2.5.0-zh.1`（启动器 2.5.0 + 引擎 3.1.1 内置菜单合并版本）。
-- 附件：`VIctory-Bogdy-Launcher-2.5.0-zh.exe`、`victory-amd-3.1.1-zh.zip`。
+- 标签：`v2.7.0-zh.1`（启动器 2.7.0 + 引擎 3.1.1 内置菜单合并版本）。
+- 附件：`VIctory-Bogdy-Launcher-2.7.0-zh.exe`、`victory-amd-3.1.1-zh.zip`。
 - Release 说明中写明两个附件的 SHA-256、安装说明与对应源码（上游对应版本源码 + 本仓库补丁 + 上述构建命令），满足 GPL-3.0 对二进制发布「提供对应源码」的要求。
 
 ## 许可与致谢
@@ -117,4 +120,4 @@ Victory-Bogdy-zh-CN/
 
 ### English summary
 
-Unofficial Simplified Chinese localization for **VIctory Bogdy**: the Windows launcher (`VIctory-Bogdy-Launcher.exe`, v2.5.0) and the in-game engine menus (F10 settings menu, F9 panel, loading cards, hotkey notices; engine-v3.1.1). Patches target the corresponding upstream source trees (obtain them through the original project's official channels; this repository intentionally does not link to the original repository). Prebuilt binaries are attached to the `v2.5.0-zh.1` Release: `VIctory-Bogdy-Launcher-2.5.0-zh.exe` and `victory-amd-3.1.1-zh.zip`. The launcher auto-updater will overwrite the localized launcher, so turn off automatic launcher updates before using it. The F2 Bogdy Menu already ships a Simplified Chinese catalog upstream (translation by xuanwoa and upstream contributors) and is not modified here. Licensed under GPL-3.0-or-later, same as upstream. Not affiliated with the VIctory Bogdy project.
+Unofficial Simplified Chinese localization for **VIctory Bogdy**: the Windows launcher (`VIctory-Bogdy-Launcher.exe`, v2.7.0 with the unified AMD | NVIDIA switch and NVIDIA pages) and the AMD engine's in-game menus (F10 settings menu, F9 panel, loading cards, hotkey notices; engine-v3.1.1). Patches target the corresponding upstream source trees (obtain them through the original project's official channels; this repository intentionally does not link to the original repository). The current `v2.7.0-zh.1` Release attaches `VIctory-Bogdy-Launcher-2.7.0-zh.exe` and `victory-amd-3.1.1-zh.zip`; the `v2.5.0-zh.1` Release keeps the older 2.5.0 launcher build. The launcher auto-updater will overwrite the localized launcher, so turn off automatic launcher updates before using it. The NVIDIA engine (a modified Coroq 1.5.1) already ships its own nine-language catalogs including `zh-CN` and is not modified here; the localized launcher passes `BOGDY_HOST_LANG=zh-CN` to its CLI. The F2 Bogdy Menu already ships a Simplified Chinese catalog upstream (translation by xuanwoa and upstream contributors) and is not modified here. Licensed under GPL-3.0-or-later, same as upstream. Not affiliated with the VIctory Bogdy project.

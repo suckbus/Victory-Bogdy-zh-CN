@@ -1,5 +1,30 @@
 # 更新日志
 
+## v2.7.0-zh.1 — 2026-12-26
+
+适配上游 **Launcher 2.7.0 + NVIDIA v1.0** 的启动器汉化更新；AMD 引擎仍是 3.1.1 Deluxe，原有引擎汉化补丁与附件不变。
+
+### 启动器（`launcher-v2.7.0/`，对应上游标签 `launcher-v2.7.0`）
+
+- 保留 2.5.0 的 `zh-CN` 界面词典 **936 条**、`ERRORS_ZH` **79 条**、中文语言栏与设置 schema `zh-CN` 字段；按「不暴露原项目地址」原则的 4 处「项目网站」改写保留。
+- 适配 2.7.0 的「跟随 Windows」语言检测：`zh*` 自动选 `zh-CN`，其余按上游 `es / fr / pt-BR / en` 规则回退；`zh-CN` 缺项回退英文，中文使用全角冒号。
+- 2.7.0 新增的 **AMD | NVIDIA** 切换与 **NVIDIA 页面** 全部汉化：`nvidia.js` 新增 `zh-CN` 词典 **147 条**，覆盖开始游戏、设置、我的电脑、版本、存档、存储、Mod、手机、性能、新闻、错误弹窗等；NVIDIA 侧边栏语言栏新增「中文」按钮。
+- `nvidia.rs` 的引擎语言白名单加入 `zh-CN`，把 `BOGDY_HOST_LANG=zh-CN` 传给 NVIDIA 引擎 CLI；NVIDIA 引擎（Coroq 1.5.1 修改版）自带 9 种语言含 `zh-CN`，本仓库未改动其源码。
+- 同步更新上游源码扫描型测试（新增 `should_speak_chinese_with_the_engine`）；`cargo test --lib` **621 passed / 0 failed / 16 ignored**。
+- 官方 `BUILD_LAUNCHER.ps1` 构建成功（commit `d2e37962`）：`VIctory-Bogdy-Launcher-2.7.0-zh.exe`，18,878,976 B，SHA-256 `5905194dd7feeebb25a0682c78b194f9385951cfdf4ef769364ebd078aa0a809`。
+- 预览图更新为 AMD 版本页、AMD 性能页、NVIDIA 版本页 3 张（实际运行汉化版截图）。
+
+### 引擎（`engine-v3.1.1/`）
+
+- 无改动：上游 `src/engine-v3.1.1` 仍为 `9f3551c`，`victory-amd-3.1.1-zh.zip` 字节与 SHA-256 保持不变。
+
+### 已知事项
+
+- 启动器自更新默认开启：每次打开及每 4 小时检查新版，发现新版会用官方 exe 覆盖本地汉化版。长期使用请在启动器「设置」中关闭「自动更新启动器」（`auto_update_off`）。
+- NVIDIA 更新说明（`Offer.notes`）上游仅提供西语 / 英语，中文环境下显示英文；NVIDIA 版引擎未在本机安装实测，`BOGDY_HOST_LANG=zh-CN` 的 CLI 中文标签待实机核验。
+- 启动器为未签名构建，SmartScreen 可能提示。
+- 未做实机进游戏验证；以单元测试、官方构建脚本与界面截图为准，详见各目录 `NOTES.md`。
+
 ## v2.5.0-zh.1 — 2026-12-25
 
 首个版本：启动器 2.5.0 与引擎 3.1.1 内置菜单的简体中文汉化合并发布。
