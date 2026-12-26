@@ -10,7 +10,7 @@
   - 新增 `ERRORS_ZH` **79 条**错误提示匹配与中文文案，并挂入 `ERRORS['zh-CN']`。
   - 语言检测：系统语言 `zh*` → `zh-CN`；兼容旧键：`ui.lang` 保存 `zh-CN`，`lang` 仍保存 `en` 供旧版本回退。
   - 5 份词典均补 `f10.v.zh-CN: 简体中文`，供 F10 设置页语言选项显示。
-  - 将 4 条提示文案中原项目域名改写为「项目网站」（`pre.fsr`、`rep.help`、`rep.offer`、`web.moved`），不改交互逻辑。
+  - 按「不暴露原项目地址」原则，将 4 条提示文案中原项目域名改写为「项目网站」（`pre.fsr`、`rep.help`、`rep.offer`、`web.moved`），不改交互逻辑。
 - `launcher/ui/index.html`：语言栏在 ES / EN / PT / FR 之后新增「中文」按钮（`data-lang="zh-CN"`）。
 - `launcher/src-tauri/src/gamesettings.rs`：引擎设置 schema 的 `Text` 结构体新增 `zh-CN` 字段（`#[serde(rename = "zh-CN")] zh_cn`）。
 - `launcher/src-tauri/src/f10.rs`：F10 设置页语言选项值由 `en/es/fr` 扩为 `en/es/fr/zh-CN`，同步更新计数断言。
@@ -33,7 +33,7 @@
 
 ## 从源码构建
 
-补丁基于原项目主分支 launcher 2.5.0 源码树。按以下步骤操作（请通过原项目官方渠道获取源码）：
+补丁基于原项目主分支 launcher 2.5.0 源码树。按以下步骤操作（不提供原项目克隆地址，请通过原项目官方渠道获取源码）：
 
 ```powershell
 git apply --whitespace=nowarn <本仓库路径>\launcher-v2.5.0\launcher-zh-v2.5.0.patch

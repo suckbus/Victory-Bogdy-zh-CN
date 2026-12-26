@@ -10,7 +10,7 @@
   - `ERRORS_ZH` **79 条**错误提示匹配与中文文案，并挂入 `ERRORS['zh-CN']`。
   - 语言检测适配上游 2.7.0 的「跟随 Windows」逻辑：`zh*` → `zh-CN`，`es/ca/gl/eu/ast` → `es`，`fr` → `fr`，`pt` → `pt-BR`，其余回退 `en`；兼容旧键：`ui.lang` 保存 `zh-CN`，`lang` 仍保存 `en` 供旧版本回退。
   - 5 份词典均补 `f10.v.zh-CN: 简体中文`，供 F10 设置页语言选项显示。
-  - 将 4 条提示文案中原项目域名改写为「项目网站」（`pre.fsr`、`rep.help`、`rep.offer`、`web.moved`），不改交互逻辑。
+  - 按「不暴露原项目地址」原则，将 4 条提示文案中原项目域名改写为「项目网站」（`pre.fsr`、`rep.help`、`rep.offer`、`web.moved`），不改交互逻辑。
 - `launcher/ui/index.html`
   - AMD 页面语言栏在 ES / EN / PT / FR 后新增「中文」按钮（`data-lang="zh-CN"`）。
   - 新增 NVIDIA 侧边栏的语言栏同样追加「中文」按钮（`data-nvlang="zh-CN"`）。
@@ -46,7 +46,7 @@
 
 ## 从源码构建
 
-补丁基于原项目标签 `launcher-v2.7.0` 的源码树。按以下步骤操作（请通过原项目官方渠道获取源码）：
+补丁基于原项目标签 `launcher-v2.7.0` 的源码树。按以下步骤操作（不提供原项目克隆地址，请通过原项目官方渠道获取源码）：
 
 ```powershell
 git apply --whitespace=nowarn <本仓库路径>\launcher-v2.7.0\launcher-zh-v2.7.0.patch
