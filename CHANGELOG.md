@@ -1,5 +1,28 @@
 # 更新日志
 
+## v2.7.0-zh.2 — 2026-12-27
+
+引擎汉化更新到上游 **VIctory Bogdy 3.2.0（AMD）**；启动器仍是 2.7.0（补丁与附件字节不变）。新引擎需要启动器 2.7.0。
+
+### 引擎（`engine-v3.2.0/`，对应上游标签 `v3.2.0` / 分支 `src/engine-v3.2.0`）
+
+- `locales/zh-CN.json` 更新为 **776 条**（+15 条新增、8 条按 3.2.0 英文文案更新）：新增 F10 自定义分辨率（`menu.size.*`）、后台帧率上限、游戏音量、后台静音、加载倒计时（`splash.left_seconds` / `splash.left_minutes`）；去掉已不存在的 DLSS 相关表述，更新超分百分比等说明。
+- 语言选项、F10 语言行、设置 schema、`bogdy-core` 语言数量断言同步加入 `zh-CN`；随包 `scripts/settings.schema.json` 在 3.2.0 基线上重新生成。
+- 保留并验证 3.1.1 的中文排版修复：CJK 逐字换行与标点避头尾、位图网格双宽推进、提示条列宽按显示宽度；3.2.0 新 F10 菜单的显示页、超分与帧生成页、画面页等 10 个页面中文快照正常。
+- 补丁 `engine-zh-v3.2.0.patch`（10 文件，+1116/−196）在干净 `v3.2.0` 源码树 `git apply --check` 通过；官方 `BUILD_AMD.ps1` 构建成功（本地提交 `6efe8a05`，`x86-64-v3`、`amd` profile）：`victory-amd.exe` 39,936,512 B，SHA-256 `e1e2dbc08191ef458885f6a4f0878973f582dede4fb4a1c4d182ef9718b4d59e`。
+- 整包附件 `victory-amd-3.2.0-zh.zip`（含 exe、`build-info.json`、`SHA256.txt`、`LICENSE`、`shader-replace\`、`shader-replace-amd\`）：33,113,723 B，SHA-256 `7721918c143a999b1d4edbf24752df6050b6a2a6eb90e7b1b4caa56b2809fa9d`。
+- 测试：全工作区测试除 2 个与本机环境相关、与汉化无关的上游用例外通过（`bogdy-gpu` 的 `cardmem` 显存预算断言、`bogdy-loader` 的 `minidump` 路径断言，与 3.1.1 本机已知情况相同）；`bogdy-gpu` 其余 1592 项、`bogdy-hle` 661 项等通过。
+
+### 启动器（`launcher-v2.7.0/`）
+
+- 无改动；附件仍为 `VIctory-Bogdy-Launcher.exe`（18,878,976 B，SHA-256 `5905194d…0a809`）。
+
+### 已知事项
+
+- 3.2.0 首次启动会重新准备着色器并可能较慢；存档与设置保留。
+- 未做实机进游戏验证；以单元测试、官方构建脚本与 F10 多语言渲染快照为准，详见 `engine-v3.2.0/NOTES.md`。
+- 启动器自更新默认开启：长期使用请在「设置」关闭「自动更新启动器」（`auto_update_off`）；NVIDIA 版本的已知限制同 `v2.7.0-zh.1`。
+
 ## 附件命名与文档调整（2026-12-27）
 
 - Release 启动器附件统一为与目标一致的文件名 `VIctory-Bogdy-Launcher.exe`（v2.7.0-zh.1 由 `VIctory-Bogdy-Launcher-2.7.0-zh.exe` 改名，v2.5.0-zh.1 由 `VIctory-Bogdy-Launcher-2.5.0-zh.exe` 改名；文件内容与 SHA-256 不变，下载后直接覆盖即可）；引擎附件 `victory-amd-3.1.1-zh.zip` 名称不变。
